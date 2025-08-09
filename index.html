@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Fit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #fff; color: #fff; }
+
+    /* Navbar */
+    header {
+      background: linear-gradient(to right, #0a2e73, #0a6de7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+    .logo { font-size: 1.5em; font-weight: bold; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .logout-btn {
+      background: #222; color: white; padding: 8px 15px; border: none; border-radius: 5px;
+      font-weight: bold; cursor: pointer;
+    }
+    .logout-btn:hover { background: #444; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1594737625785-c75ca79f2971') no-repeat center center/cover;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); }
+    .hero-content { position: relative; max-width: 600px; text-align: left; }
+    .hero-content h4 { font-size: 1.2em; color: #2e5cff; }
+    .hero-content h1 { font-size: 3em; font-weight: bold; }
+    .hero-content p { margin: 15px 0; line-height: 1.5; font-size: 1em; }
+    .hero-buttons { margin-top: 20px; }
+    .btn { padding: 10px 20px; border-radius: 3px; text-decoration: none; color: black; background: white; font-weight: bold; margin-right: 10px; }
+    .btn.primary { background: #2e5cff; color: white; }
+    .btn.primary:hover { background: #1a46c2; }
+
+    /* Slider Dots */
+    .slider-dots { position: absolute; left: 40px; bottom: 40px; }
+    .dot { display: inline-block; height: 12px; width: 12px; background: transparent; border: 2px solid #2e5cff; border-radius: 50%; margin-right: 5px; }
+    .dot.active { background: #2e5cff; }
+
+    /* Chat Button */
+    .chat-btn {
+      position: fixed; bottom: 20px; right: 20px; background: #2e5cff; color: white; font-size: 20px;
+      padding: 12px; border-radius: 50%; cursor: pointer;
+    }
+    .chat-btn:hover { background: #1a46c2; }
+
+    /* Chat Section */
+    .chat-section {
+      display: none;
+      background: url('https://cdn-icons-png.flaticon.com/512/2966/2966327.png') repeat;
+      background-size: 100px;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .chat-box {
+      background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 300px; padding: 0;
+    }
+    .chat-header {
+      background: #0a4fb3; color: white; padding: 10px; border-radius: 10px 10px 0 0;
+      text-align: center; font-weight: bold;
+    }
+    .chat-messages {
+      background: #f2f2f2; padding: 10px; height: 100px; overflow-y: auto; color: black;
+    }
+    .chat-input { display: flex; margin-top: 5px; }
+    .chat-input input {
+      flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px 0 0 5px; outline: none;
+    }
+    .chat-input button {
+      background: #0a4fb3; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 0 5px 5px 0;
+    }
+    footer {
+      background: linear-gradient(to right, #0a2e73, #0a6de7);
+      color: white; padding: 10px; text-align: center; width: 100%;
+      position: fixed; bottom: 0; left: 0;
+    }
+
+/* ...existing code... */
+.fullpage {
+  background: url('image.png') no-repeat center center/cover;
+  min-height: 100vh;
+}
+/* ...existing code... */
+  </style>
+</head>
+<body>
+<div class="fullpage">
+  <!-- Landing Page -->
+  <div id="landingPage">
+    <header>
+      <div class="logo">healthfit.</div>
+      <nav>
+        <a href="#">HOME</a>
+        <a href="#">ABOUT</a>
+        <a href="#">SERVICES</a>
+        <a href="#">BLOG</a>
+        <a href="#">CONTACT</a>
+      </nav>
+      <button class="logout-btn">LOGOUT</button>
+    </header>
+
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="hero-content">
+        <h4>It's Your Path</h4>
+        <h1>TO BE FIT</h1>
+        <p>Unleash the best version of yourself as you embark on a transformative journey with Health Fit, where every step is a stride towards a healthier, happier you.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn primary">Read More</a>
+          <a href="#" class="btn">Get A Quote</a>
+        </div>
+      </div>
+      <div class="slider-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <div class="chat-btn" onclick="openChat()">💬</div>
+  </div>
+  </div>
+
+  <!-- Chat Page -->
+  <div id="chatPage" class="chat-section">
+    <div class="chat-box">
+      <div class="chat-header">healthfit chatbot</div>
+      <div class="chat-messages" id="messages">Hello! How can I assist you?</div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+    <footer>HealthFit © 2023</footer>
+  </div>
+
+  <script>
+    function openChat() {
+      document.getElementById('landingPage').style.display = 'none';
+      document.getElementById('chatPage').style.display = 'flex';
+    }
+
+    function sendMessage() {
+      let input = document.getElementById("userInput");
+      let message = input.value.trim();
+      if(message !== "") {
+        let messagesDiv = document.getElementById("messages");
+        messagesDiv.innerHTML += "<br><strong>You:</strong> " + message;
+        messagesDiv.innerHTML += "<br><em>Thinking...</em>";
+        input.value = "";
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }
+    }
+  </script>
+
+</body>
+</html>
